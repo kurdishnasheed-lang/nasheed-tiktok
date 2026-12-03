@@ -1,8 +1,78 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Munajat Auto Publisher</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:60px auto;padding:0 20px;background:#0b1915;color:#e2e8f0;line-height:1.6}a{color:#34d399}</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munajat Auto Publisher — Creator Studio</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#091411;color:#e2e8f0;line-height:1.5}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:#0d211b;border-bottom:1px solid #1e3a31}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.2rem;color:#fff}
+  .logo{width:38px;height:38px;border-radius:10px;background:#10b981;color:#062118;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .wrap{max-width:1040px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1.25fr;gap:24px}
+  .card{background:#0f241e;border:1px solid #1f4237;border-radius:14px;padding:22px}
+  h2{margin:0 0 12px;font-size:1.1rem;color:#34d399}
+  .btn-tt{display:inline-flex;align-items:center;gap:10px;background:#fe2c55;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:0.95rem;cursor:pointer;text-decoration:none}
+  .btn-pub{width:100%;background:#10b981;color:#041f16;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px}
+  .btn-pub:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
+  label{display:block;font-size:0.85rem;font-weight:700;color:#cbd5e1;margin:12px 0 5px}
+  input[type=text],textarea,select{width:100%;background:#081511;border:1px solid #285446;color:#f8fafc;border-radius:8px;padding:10px;font-size:0.9rem}
+  .checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:0.86rem}
+  .badge-ok{display:inline-flex;align-items:center;gap:8px;background:#064e3b;color:#6ee7b7;padding:8px 14px;border-radius:999px;font-size:0.86rem;font-weight:700}
+  .preview-box{background:#050d0a;border:1px dashed #2b5c4d;border-radius:10px;padding:16px;text-align:center;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  footer{text-align:center;padding:24px;font-size:0.85rem;color:#94a3b8}
+  footer a{color:#34d399;text-decoration:none;margin:0 10px}
+</style>
+</head>
 <body>
-<h1>Munajat Auto Publisher</h1>
-<p>Munajat Studio is an original Islamic vocal nasheed production and creator publishing dashboard for managing and publishing rendered videos to our official social channels.</p>
-<p><a href="./terms.html">Terms of Service</a> &bull; <a href="./privacy.html">Privacy Policy</a></p>
+<header>
+  <div class="brand"><div class="logo">M</div><span>Munajat Auto Publisher</span></div>
+  <div id="authHeaderStatus"><span style="color:#94a3b8;font-size:0.88rem;">Not signed in</span></div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>1. TikTok Account Authorization (Login Kit)</h2>
+    <p style="font-size:0.88rem;color:#94a3b8;margin-top:0;">Authenticate your creator account via TikTok Login Kit (OAuth 2.0 PKCE) to enable direct video publishing and draft uploads.</p>
+    <div id="loginPanel">
+      <button class="btn-tt" onclick="window.location.href='http://127.0.0.1:8550/tt_auth?lang=english'">Continue with TikTok</button>
+    </div>
+    <h2 style="margin-top:24px;">Video Preview (9:16 Rendered Master)</h2>
+    <div class="preview-box">
+      <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime">
+      <div style="font-size:0.83rem;color:#94a3b8;margin-top:10px;">Select a rendered 9:16 MP4 video to preview before posting</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2. Publish to TikTok (Content Posting API)</h2>
+    <label for="postTitle">Title &amp; Caption</label>
+    <textarea id="postTitle" rows="3" placeholder="Enter video title and hashtags..."></textarea>
+    <label for="privacyLevel">Who can view this video (Privacy Status) *</label>
+    <select id="privacyLevel" onchange="document.getElementById('btnPublish').disabled=!this.value">
+      <option value="">-- Select privacy level --</option>
+      <option value="PUBLIC_TO_EVERYONE">Public to everyone</option>
+      <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual followers)</option>
+      <option value="SELF_ONLY">Private (Only me)</option>
+    </select>
+    <label>Allow users to</label>
+    <div class="checks">
+      <label style="font-weight:500;margin:0;"><input type="checkbox"> Comment</label>
+      <label style="font-weight:500;margin:0;"><input type="checkbox"> Duet</label>
+      <label style="font-weight:500;margin:0;"><input type="checkbox"> Stitch</label>
+    </div>
+    <label style="margin-top:14px;"><input type="checkbox" onchange="document.getElementById('discloseBox').style.display=this.checked?'block':'none'"> Disclose commercial video content</label>
+    <div id="discloseBox" style="display:none;padding:10px;background:#081511;border-radius:8px;font-size:0.83rem;margin-top:6px;">
+      <label style="margin:4px 0;"><input type="checkbox"> Your brand (promotes yourself or your own business)</label>
+      <label style="margin:4px 0;"><input type="checkbox"> Branded content (paid partnership)</label>
+    </div>
+    <label for="postMode">Delivery Mode</label>
+    <select id="postMode">
+      <option value="DIRECT_POST">Direct Post to Profile (video.publish)</option>
+      <option value="UPLOAD_DRAFT">Send to TikTok Inbox Drafts (video.upload)</option>
+    </select>
+    <p style="font-size:0.78rem;color:#94a3b8;margin:12px 0 4px;">By posting, you agree to TikTok's Music Usage Confirmation. Content may take a few minutes to process and appear on your profile.</p>
+    <button class="btn-pub" id="btnPublish" disabled>Post to TikTok</button>
+  </div>
+</div>
+<footer>&copy; 2026 Munajat Studio &bull; <a href="./terms.html">Terms of Service</a> &bull; <a href="./privacy.html">Privacy Policy</a></footer>
 </body></html>
